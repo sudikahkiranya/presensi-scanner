@@ -352,6 +352,12 @@ function loadStudents() {
         }
 
         students = data.students || {};
+        const totalSiswaAktif = Number(data.totalSiswaAktif) || Object.keys(students).length;
+
+        const stepSiswaLabel = document.querySelector("#stepSiswa .step-label");
+        if (stepSiswaLabel) {
+          stepSiswaLabel.textContent = `Database siswa aktif dimuat (${totalSiswaAktif} siswa)`;
+        }
 
         if (data.configHariIni) {
           activeConfig = data.configHariIni;
@@ -861,9 +867,65 @@ function autoSyncIfOnline() {
 }
 
 let isBackgroundSyncing = false;
+let poolSyncDebounceTimer = null;
+
+const POOL_SYNC_DEBOUNCE_MS = 60000; // 1 menit setelah scan terakhir masuk ke pool_raw
+
+function getPoolSyncWebAppUrl() {
+  const cfg = (systemConfig && systemConfig.data) ? systemConfig.data : (systemConfig || {});
+  return (
+    (typeof POOL_SYNC_URL !== "undefined" && POOL_SYNC_URL) ||
+    cfg.pool_sync_url ||
+    cfg.POOL_SYNC_URL ||
+    ""
+  ).trim();
+}
+
+function firePoolDailySync() {
+  if (poolSyncDebounceTimer) {
+    clearTimeout(poolSyncDebounceTimer);
+    poolSyncDebounceTimer = null;
+  }
+
+  if (!navigator.onLine) return;
+
+  const poolUrl = getPoolSyncWebAppUrl();
+  if (!poolUrl) {
+    console.warn("⚠️ pool_sync_url belum tersedia di systemConfig.");
+    return;
+  }
+
+  const targetUrl = `${poolUrl}${poolUrl.includes("?") ? "&" : "?"}action=triggerSyncFromWeb`;
+
+  fetch(targetUrl, {
+    method: "GET",
+    mode: "no-cors",
+    keepalive: true
+  }).catch(err => {
+    console.warn("[Pool Auto-Trigger] Skip background trigger:", err);
+  });
+}
+
+function schedulePoolDailySync() {
+  if (poolSyncDebounceTimer) {
+    clearTimeout(poolSyncDebounceTimer);
+  }
+
+  // Reset hitung mundur 1 menit setiap ada data baru yang sukses masuk pool_raw
+  poolSyncDebounceTimer = setTimeout(() => {
+    firePoolDailySync();
+  }, POOL_SYNC_DEBOUNCE_MS);
+}
+
+// Pengaman jika tab/browser ditutup sebelum waktu tunggu 1 menit selesai
+window.addEventListener("pagehide", () => {
+  if (poolSyncDebounceTimer && navigator.onLine) {
+    firePoolDailySync();
+  }
+});
 
 function triggerBackgroundSync() {
-  syncOfflineData(); 
+  syncOfflineData();
 }
 
 function syncOfflineData() {
@@ -895,6 +957,10 @@ function syncOfflineData() {
         markScanAsSentInLocalStorage(currentItem.nis, currentItem.timestamp);
         updateOfflineScansCache();
         updateOfflineBadge();
+
+        // Jadwalkan auto-trigger ke BE Pool Daily setelah data masuk ke pool_raw
+        schedulePoolDailySync();
+
         setTimeout(syncOfflineData, 100);
         return;
       }
