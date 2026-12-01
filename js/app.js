@@ -42,15 +42,39 @@ async function loadSystemConfig() {
   }
 }
 
+function toDirectImageUrl(rawUrl) {
+  const url = String(rawUrl || "").trim();
+  if (!url) return "";
+
+  const fileMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+  if (fileMatch && fileMatch[1]) {
+    return `https://lh3.googleusercontent.com/d/${fileMatch[1]}`;
+  }
+
+  const idMatch = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+  if (url.includes("drive.google.com") && idMatch && idMatch[1]) {
+    return `https://lh3.googleusercontent.com/d/${idMatch[1]}`;
+  }
+
+  return url;
+}
+
 function applySystemConfigToUI(cfg = systemConfig) {
-  const sourceCfg = (cfg && typeof cfg === "object" && cfg.data && typeof cfg.data === "object" && !cfg.namaSekolah && !cfg.schoolName)
-    ? cfg.data
-    : (cfg || {});
+  const sourceCfg =
+    cfg &&
+    typeof cfg === "object" &&
+    cfg.data &&
+    typeof cfg.data === "object" &&
+    !cfg.nama_sekolah &&
+    !cfg.namaSekolah &&
+    !cfg.schoolName
+      ? cfg.data
+      : (cfg || {});
 
   const schoolName = String(
+    sourceCfg.nama_sekolah ??
     sourceCfg.namaSekolah ??
     sourceCfg.schoolName ??
-    sourceCfg.nama_sekolah ??
     ""
   ).trim();
 
@@ -59,13 +83,13 @@ function applySystemConfigToUI(cfg = systemConfig) {
     schoolNameEl.textContent = schoolName;
   }
 
-  const logoUrl = String(
+  const logoUrl = toDirectImageUrl(
+    sourceCfg.logo_sekolah_url ??
     sourceCfg.logoUrl ??
     sourceCfg.logoSekolah ??
     sourceCfg.schoolLogo ??
-    sourceCfg.logo_url ??
     ""
-  ).trim();
+  );
 
   const logoTargets = [
     document.getElementById("headerSchoolLogo"),
@@ -75,6 +99,13 @@ function applySystemConfigToUI(cfg = systemConfig) {
   logoTargets.forEach((imgEl) => {
     if (!imgEl) return;
     if (logoUrl) {
+      imgEl.onerror = () => {
+        console.warn("⚠️ Gagal memuat logo_sekolah_url:", logoUrl);
+        imgEl.style.display = "none";
+      };
+      imgEl.onload = () => {
+        imgEl.style.display = "block";
+      };
       imgEl.src = logoUrl;
       imgEl.style.display = "block";
     } else {
