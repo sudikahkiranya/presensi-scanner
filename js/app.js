@@ -35,18 +35,22 @@ async function loadSystemConfig() {
     } else if (result && typeof result === "object") {
       systemConfig = result.data || result;
     }
-    applySystemConfigToUI();
+    applySystemConfigToUI(systemConfig);
     initThemeEngine();
   } catch (err) {
     console.warn("⚠️ Gagal memuat system config:", err);
   }
 }
 
-function applySystemConfigToUI(cfg = {}) {
+function applySystemConfigToUI(cfg = systemConfig) {
+  const sourceCfg = (cfg && typeof cfg === "object" && cfg.data && typeof cfg.data === "object" && !cfg.namaSekolah && !cfg.schoolName)
+    ? cfg.data
+    : (cfg || {});
+
   const schoolName = String(
-    cfg.namaSekolah ??
-    cfg.schoolName ??
-    cfg.nama_sekolah ??
+    sourceCfg.namaSekolah ??
+    sourceCfg.schoolName ??
+    sourceCfg.nama_sekolah ??
     ""
   ).trim();
 
@@ -56,10 +60,10 @@ function applySystemConfigToUI(cfg = {}) {
   }
 
   const logoUrl = String(
-    cfg.logoUrl ??
-    cfg.logoSekolah ??
-    cfg.schoolLogo ??
-    cfg.logo_url ??
+    sourceCfg.logoUrl ??
+    sourceCfg.logoSekolah ??
+    sourceCfg.schoolLogo ??
+    sourceCfg.logo_url ??
     ""
   ).trim();
 
@@ -154,7 +158,6 @@ function applyRekapEffectsPreference() {
   document.body.classList.toggle("effects-disabled", !rekapEffectsEnabled);
   const button = document.getElementById("effectsToggleBtn");
   if (!button) return;
-  button.textContent = "🌟";
   button.setAttribute("aria-label", rekapEffectsEnabled ? "Animasi aktif" : "Animasi nonaktif");
   button.classList.toggle("effects-on", rekapEffectsEnabled);
   button.classList.toggle("effects-off", !rekapEffectsEnabled);
