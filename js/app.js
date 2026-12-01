@@ -74,6 +74,18 @@ function applySystemConfigToUI() {
       if (img.complete) img.classList.add("is-loaded");
     });
 
+    const idleLogoEl = document.getElementById("scannerIdleSchoolLogo");
+  if (idleLogoEl) {
+    if (logoUrl) {
+      idleLogoEl.src = logoUrl;
+      idleLogoEl.style.display = "block";
+      if (namaSekolah) idleLogoEl.alt = `Logo ${namaSekolah}`;
+      idleLogoEl.onerror = () => { idleLogoEl.style.display = "none"; };
+    } else {
+      idleLogoEl.style.display = "none";
+    }
+  }
+
     // Set Favicon Browser Dinamis
     const faviconEl = document.getElementById("appFavicon") || document.querySelector("link[rel*='icon']");
     if (faviconEl) {
@@ -2074,8 +2086,24 @@ function updateClock() {
   const clockEl = document.getElementById("idleClockText");
   const dateEl = document.getElementById("idleDateText");
 
-  if (clockEl) clockEl.innerText = `${timeStr} WIB`;
+  if (clockEl) clockEl.innerText = timeStr;
   if (dateEl) dateEl.innerText = getIndonesianDateString(now);
+
+  const hours = now.getHours() % 12;
+  const minutes = now.getMinutes();
+  const seconds = now.getSeconds();
+
+  const secDeg = seconds * 6;
+  const minDeg = minutes * 6 + seconds * 0.1;
+  const hourDeg = hours * 30 + minutes * 0.5;
+
+  const hourEl = document.getElementById("scannerClockHourHand");
+  const minEl = document.getElementById("scannerClockMinuteHand");
+  const secEl = document.getElementById("scannerClockSecondHand");
+
+  if (hourEl) hourEl.style.transform = `rotate(${hourDeg}deg)`;
+  if (minEl) minEl.style.transform = `rotate(${minDeg}deg)`;
+  if (secEl) secEl.style.transform = `rotate(${secDeg}deg)`;
 
   if (now.getSeconds() === 0) loadLocalOverrideJam();
 }

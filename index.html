@@ -121,9 +121,47 @@
       <div id="resultSlot" class="result-slot-container">
         <!-- IDLE MODE -->
         <div id="idleBox" class="idle-container">
-          <img class="logo-idle-mode" src="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏫</text></svg>" alt="Logo Sekolah">
-          <div class="idle-date-text" id="idleDateText">Memuat tanggal...</div>
-          <div class="idle-clock-digital" id="idleClockText">00:00:00</div>
+          <div class="scanner-idle-clock-wrap">
+            <div class="analog-clock-frame" aria-hidden="true">
+              <img id="scannerIdleSchoolLogo" class="analog-watermark-logo logo-sekolah-img" alt="Logo Sekolah" style="display:none;">
+              <svg class="analog-clock-svg" viewBox="0 0 200 200">
+                <circle cx="100" cy="100" r="94" class="analog-ring-outer"></circle>
+                <circle cx="100" cy="100" r="87" class="analog-ring-inner"></circle>
+
+                <!-- 12 Penanda Jam -->
+                <line x1="100" y1="18" x2="100" y2="30" class="analog-tick-major"></line>
+                <line x1="100" y1="170" x2="100" y2="182" class="analog-tick-major"></line>
+                <line x1="18" y1="100" x2="30" y2="100" class="analog-tick-major"></line>
+                <line x1="170" y1="100" x2="182" y2="100" class="analog-tick-major"></line>
+
+                <circle cx="141" cy="29" r="2.4" class="analog-tick-minor"></circle>
+                <circle cx="171" cy="59" r="2.4" class="analog-tick-minor"></circle>
+                <circle cx="171" cy="141" r="2.4" class="analog-tick-minor"></circle>
+                <circle cx="141" cy="171" r="2.4" class="analog-tick-minor"></circle>
+                <circle cx="59" cy="171" r="2.4" class="analog-tick-minor"></circle>
+                <circle cx="29" cy="141" r="2.4" class="analog-tick-minor"></circle>
+                <circle cx="29" cy="59" r="2.4" class="analog-tick-minor"></circle>
+                <circle cx="59" cy="29" r="2.4" class="analog-tick-minor"></circle>
+
+                <!-- Jarum Jam, Menit, Detik -->
+                <g id="scannerClockHourHand" class="analog-hand-group">
+                  <line x1="100" y1="108" x2="100" y2="54" class="analog-hand-hour"></line>
+                </g>
+                <g id="scannerClockMinuteHand" class="analog-hand-group">
+                  <line x1="100" y1="112" x2="100" y2="34" class="analog-hand-minute"></line>
+                </g>
+                <g id="scannerClockSecondHand" class="analog-hand-group">
+                  <line x1="100" y1="116" x2="100" y2="26" class="analog-hand-second"></line>
+                </g>
+
+                <circle cx="100" cy="100" r="5.5" class="analog-center-cap"></circle>
+                <circle cx="100" cy="100" r="2" class="analog-center-dot"></circle>
+              </svg>
+            </div>
+
+            <div class="idle-date-text" id="idleDateText">Memuat tanggal...</div>
+            <div class="idle-clock-digital" id="idleClockText">00:00:00</div>
+          </div>
         </div>
 
         <!-- SCAN ACTIVE MODE -->

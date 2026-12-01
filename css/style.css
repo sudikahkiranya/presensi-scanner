@@ -130,17 +130,6 @@ h1 {
 @keyframes popIn { 0% { transform: scale(0); } 100% { transform: scale(1); } }
 @keyframes spin { 100% { transform: rotate(360deg); } }
 
-@keyframes breathingLogoGlow {
-  0%, 100% {
-    filter: drop-shadow(0 0 6px rgba(var(--glow-rgb), 0.2)) 
-            drop-shadow(0 4px 10px rgba(0, 0, 0, 0.05));
-  }
-  50% {
-    filter: drop-shadow(0 0 14px rgba(var(--glow-rgb), 0.45)) 
-            drop-shadow(0 0 20px rgba(var(--glow-rgb), 0.25));
-  }
-}
-
 @keyframes pulseSyncTerracotta {
   0% { box-shadow: 0 0 0 0 rgba(221, 151, 135, 0.6); }
   70% { box-shadow: 0 0 0 8px rgba(221, 151, 135, 0); }
@@ -535,34 +524,6 @@ input#nis:focus {
   animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-.logo-idle-mode {
-  width: 170px !important;
-  height: 170px !important;
-  object-fit: contain;
-  display: block;
-  margin: 0 auto 10px auto !important;
-  transform: none !important;
-  --glow-rgb: var(--theme-glow-rgb) !important; /* 👈 Diganti dari 34, 197, 94 ke variabel tema */
-  animation: breathingLogoGlow 3.5s infinite ease-in-out;
-}
-
-.idle-date-text {
-  font-size: 14px;
-  font-weight: 700;
-  color: #64748b;
-  margin: 0;
-  text-align: center;
-}
-
-.idle-clock-digital {
-  font-size: 32px;
-  font-weight: 800;
-  color: var(--theme-primary) !important;
-  letter-spacing: 1px;
-  margin: 0;
-  text-align: center;
-}
-
 .scan-split-container {
   display: flex;
   align-items: center;
@@ -872,7 +833,7 @@ body.effects-disabled .kelas-item-compact,
 body.effects-disabled .mini-bar-fill,
 body.effects-disabled .scan-split-container,
 body.effects-disabled .idle-container,
-body.effects-disabled .logo-idle-mode,
+body.effects-disabled .analog-hand-group,
 body.effects-disabled #scanResultBox * {
   animation: none !important;
   transition: none !important;
@@ -1974,4 +1935,134 @@ body.effects-disabled .idle-container {
   }
   #initialSplashLoader .login-visual { min-height: 180px; padding: 20px; }
   #initialSplashLoader .login-content { padding: 28px clamp(20px, 6vw, 40px) 24px !important; }
+}
+
+/* ==========================================================================
+   SCANNER IDLE ANALOG CLOCK + SCHOOL LOGO WATERMARK
+   ========================================================================== */
+.scanner-idle-clock-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 4px auto 8px;
+}
+
+.analog-clock-frame {
+  position: relative;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.96) 55%,
+    rgba(var(--theme-glow-rgb, 130, 70, 83), 0.06) 100%
+  );
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.analog-watermark-logo {
+  position: relative;
+  z-index: 1;
+  width: 82px;
+  height: 82px;
+  object-fit: contain;
+  opacity: 0.16;
+  pointer-events: none;
+  user-select: none;
+}
+
+.analog-clock-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.analog-ring-outer {
+  fill: none;
+  stroke: var(--theme-primary, #824653);
+  stroke-opacity: 0.25;
+  stroke-width: 2.5;
+}
+
+.analog-ring-inner {
+  fill: none;
+  stroke: rgba(148, 163, 184, 0.22);
+  stroke-width: 1;
+}
+
+.analog-tick-major {
+  stroke: var(--theme-primary, #824653);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.analog-tick-minor {
+  fill: #94a3b8;
+}
+
+.analog-hand-group {
+  transform-origin: 100px 100px;
+  transition: transform 0.12s cubic-bezier(0.4, 2.2, 0.55, 1);
+}
+
+.analog-hand-hour {
+  stroke: #1e293b;
+  stroke-width: 4.5;
+  stroke-linecap: round;
+}
+
+.analog-hand-minute {
+  stroke: #334155;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.analog-hand-second {
+  stroke: var(--theme-primary, #824653);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.analog-center-cap {
+  fill: var(--theme-primary, #824653);
+}
+
+.analog-center-dot {
+  fill: #ffffff;
+}
+
+.idle-date-text {
+  font-size: 14px;
+  font-weight: 700;
+  color: #64748b;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.idle-clock-digital {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 24px;
+  border-radius: 999px;
+  background: rgba(var(--theme-glow-rgb, 130, 70, 83), 0.08);
+  border: 1.5px solid rgba(var(--theme-glow-rgb, 130, 70, 83), 0.24);
+  color: var(--theme-primary, #824653);
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+body.effects-disabled .analog-hand-group {
+  transition: none !important;
 }
