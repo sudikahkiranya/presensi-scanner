@@ -1895,9 +1895,13 @@ body.effects-disabled .idle-container {
   font-family: 'Inter', 'Roboto', sans-serif;
   color: #34272B;
   background:
-    radial-gradient(circle at 100% 0%, rgba(var(--theme-glow-rgb),.16) 0 120px, transparent 121px),
-    radial-gradient(circle at 0% 100%, rgba(var(--theme-glow-rgb),.10) 0 150px, transparent 151px),
-    linear-gradient(135deg, var(--theme-bg-canvas) 0%, var(--theme-surface-soft) 55%, var(--theme-bg-canvas) 100%);
+    radial-gradient(circle at 100% 0%, rgba(var(--theme-glow-rgb), .16) 0 120px, transparent 121px),
+    radial-gradient(circle at 0% 100%, rgba(var(--theme-glow-rgb), .10) 0 150px, transparent 151px),
+    linear-gradient(135deg, var(--theme-bg-canvas) 0%, #ffffff 55%, var(--theme-bg-canvas) 100%);
+}
+
+body:has(#initialSplashLoader:not([style*="display: none"])) #topHeaderBanner {
+  display: none !important;
 }
 
 #initialSplashLoader .container-login {
