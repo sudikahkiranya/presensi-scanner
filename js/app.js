@@ -42,61 +42,42 @@ async function loadSystemConfig() {
   }
 }
 
-function applySystemConfigToUI() {
-  const config = (systemConfig && systemConfig.data) ? systemConfig.data : (systemConfig || {});
+function applySystemConfigToUI(cfg = {}) {
+  const schoolName = String(
+    cfg.namaSekolah ??
+    cfg.schoolName ??
+    cfg.nama_sekolah ??
+    ""
+  ).trim();
 
-  const namaSekolah = 
-    config.nama_sekolah || 
-    config.NAMA_SEKOLAH || 
-    config.namaSekolah || 
-    config.SCHOOL_NAME || "";
-
-  const logoUrl = 
-    config.logo_sekolah_direct_url || 
-    config.logo_sekolah_url || 
-    config.LOGO_SEKOLAH || "";
-
-  // 1. Injeksi Nama Sekolah Modular
-  const headerTitleEl = document.getElementById("headerNamaSekolah");
-  if (headerTitleEl) {
-    headerTitleEl.innerText = namaSekolah ? `Presensi ${namaSekolah}` : "Presensi Siswa";
+  const schoolNameEl = document.getElementById("headerSchoolName");
+  if (schoolNameEl) {
+    schoolNameEl.textContent = schoolName;
   }
 
-  // 2. Injeksi Logo & Alt Text Modular
-  if (logoUrl) {
-    const logoElements = document.querySelectorAll(".logo-sekolah-img, .logo-idle-mode");
-    logoElements.forEach(img => {
-      img.src = logoUrl;
-      if (namaSekolah) {
-        img.alt = `Logo ${namaSekolah}`;
-      }
-      img.onload = () => img.classList.add("is-loaded");
-      if (img.complete) img.classList.add("is-loaded");
-    });
+  const logoUrl = String(
+    cfg.logoUrl ??
+    cfg.logoSekolah ??
+    cfg.schoolLogo ??
+    cfg.logo_url ??
+    ""
+  ).trim();
 
-    const idleLogoEl = document.getElementById("scannerIdleSchoolLogo");
-  if (idleLogoEl) {
+  const logoTargets = [
+    document.getElementById("headerSchoolLogo"),
+    document.getElementById("scannerIdleSchoolLogo")
+  ];
+
+  logoTargets.forEach((imgEl) => {
+    if (!imgEl) return;
     if (logoUrl) {
-      idleLogoEl.src = logoUrl;
-      idleLogoEl.style.display = "block";
-      if (namaSekolah) idleLogoEl.alt = `Logo ${namaSekolah}`;
-      idleLogoEl.onerror = () => { idleLogoEl.style.display = "none"; };
+      imgEl.src = logoUrl;
+      imgEl.style.display = "block";
     } else {
-      idleLogoEl.style.display = "none";
+      imgEl.removeAttribute("src");
+      imgEl.style.display = "none";
     }
-  }
-
-    // Set Favicon Browser Dinamis
-    const faviconEl = document.getElementById("appFavicon") || document.querySelector("link[rel*='icon']");
-    if (faviconEl) {
-      faviconEl.href = logoUrl;
-    }
-  }
-
-  // 3. Title Tab Browser Modular
-  if (namaSekolah) {
-    document.title = `Presensi | ${namaSekolah}`;
-  }
+  });
 }
 
 function initThemeEngine() {

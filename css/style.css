@@ -157,13 +157,66 @@ h1 {
 }
 
 .brand-title {
-  font-size: 20px;
-  font-weight: 600;
-  color: #ffffff;
   display: flex;
   align-items: center;
-  gap: 10px;
-  letter-spacing: 0.3px;
+  gap: 12px;
+  color: #ffffff;
+}
+
+.header-logo-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+  overflow: hidden;
+  padding: 5px;
+}
+
+.header-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.header-title-stack {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.15;
+  gap: 2px;
+}
+
+.header-main-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.2px;
+}
+
+.header-sub-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: 0.2px;
+}
+
+.header-sub-title:empty {
+  display: none;
+}
+
+#settingsBtn svg,
+#effectsToggleBtn svg,
+#themePickerBtn svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+  flex-shrink: 0;
 }
 
 .left-controls {
@@ -225,14 +278,12 @@ h1 {
 
 #effectsToggleBtn.effects-on {
   background: #ffffff !important;
-  filter: none !important;
+  color: var(--theme-primary, #824653) !important;
 }
 
 #effectsToggleBtn.effects-off {
   background: #ffffff !important;
-  color: transparent !important;
-  text-shadow: 0 0 0 #64748b !important;
-  filter: none !important;
+  color: #94a3b8 !important;
 }
 
 .sync-btn-active {

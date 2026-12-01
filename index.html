@@ -13,73 +13,68 @@
 
   <!-- TOP HEADER BANNER -->
   <div id="topHeaderBanner">
-    <div class="brand-title" id="headerNamaSekolah">Memuat...</div>
-      <div class="left-controls">
-        <div id="statusBar" onclick="handleSyncButtonClick()"><span id="statusText">Checking...</span></div>
-        <button type="button" id="settingsBtn" onclick="openSettingsModal()" title="Konfigurasi" aria-label="Konfigurasi">⚙️</button>
-        <button type="button" id="effectsToggleBtn" class="effects-on" onclick="toggleRekapEffects()" title="Efek Animasi" aria-label="Animasi aktif" aria-pressed="true">🌟</button>
-        
-        <!-- 🎨 Tombol Palette Warna Baru -->
-        <div class="theme-picker-wrapper">
-          <button type="button" id="themePickerBtn" onclick="toggleThemePopover(event)" title="Pilih Tema Warna" aria-label="Pilih Tema Warna">🎨</button>
-          
-          <!-- Modal Melayang / Popover Pilihan Warna -->
-          <div id="themePopover" class="theme-popover">
-            <div class="theme-popover-header">Pilih Tema Warna</div>
-            <div class="theme-color-grid">
-              <button type="button" class="color-swatch burgundyswatch active" data-theme="burgundy" onclick="selectTheme('burgundy')" title="Burgundy (Default)"></button>
-              <button type="button" class="color-swatch greenswatch" data-theme="green" onclick="selectTheme('green')" title="Emerald Green"></button>
-              <button type="button" class="color-swatch blueswatch" data-theme="blue" onclick="selectTheme('blue')" title="Royal Blue"></button>
-              <button type="button" class="color-swatch orangeswatch" data-theme="orange" onclick="selectTheme('orange')" title="Sunset Orange"></button>
-              <button type="button" class="color-swatch purpleswatch" data-theme="purple" onclick="selectTheme('purple')" title="Purple"></button>
-              <button type="button" class="color-swatch goldswatch" data-theme="gold" onclick="selectTheme('gold')" title="Amber Gold"></button>
-              <button type="button" class="color-swatch blackswatch" data-theme="black" onclick="selectTheme('black')" title="Stealth Black"></button>
-              <button type="button" class="color-swatch whiteswatch" data-theme="white" onclick="selectTheme('white')" title="Pearl White"></button>
-            </div>
-          </div>
-        </div>
-
-        <div id="totalHadirBox"><span>Masuk:</span><span id="totalHadirText">0</span></div>
-        <div id="totalPulangBox"><span>Pulang:</span><span id="totalPulangText">0</span></div>
+    <div class="brand-title" id="headerNamaSekolah">
+      <div class="header-logo-badge" aria-hidden="true">
+        <img
+          id="headerSchoolLogo"
+          class="header-logo-img logo-sekolah-img"
+          src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+          alt=""
+          style="display:none;"
+        />
       </div>
-  </div>
+      <div class="header-title-stack">
+        <span class="header-main-title">Presensi Siswa</span>
+        <span id="headerSchoolName" class="header-sub-title">Memuat...</span>
+      </div>
+    </div>
 
-  <!-- INITIAL FULL-SCREEN BOOT SPLASH -->
-  <div id="initialSplashLoader">
-    <main class="container-login">
-      <!-- PANEL KIRI: VISUAL ARTWORK -->
-      <section class="login-visual" aria-label="Informasi aplikasi">
-        <div class="visual-copy"></div>
-      </section>
+    <div class="left-controls">
+      <div id="statusBar" onclick="handleSyncButtonClick()"><span id="statusText">Checking...</span></div>
+      <button type="button" id="settingsBtn" onclick="openSettingsModal()" title="Konfigurasi" aria-label="Konfigurasi">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+      <button type="button" id="effectsToggleBtn" class="effects-on" onclick="toggleRekapEffects()" title="Efek Animasi" aria-label="Animasi aktif" aria-pressed="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3l1.9 4.8L19 9.7l-4.8 1.9L12 16.4l-2.2-4.8L5 9.7l5.1-1.9L12 3z"></path>
+          <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"></path>
+        </svg>
+      </button>
 
-      <!-- PANEL KANAN: STEP CHECKLIST & PROGRESS BAR -->
-      <section class="login-content">
-        <div class="splash-heading-title">
-          <div class="splash-title-row">
-            <h2>Presensi Siswa</h2>
+      <!-- Tombol Palette Warna Baru -->
+      <div class="theme-picker-wrapper">
+        <button type="button" id="themePickerBtn" onclick="toggleThemePopover(event)" title="Pilih Tema Warna" aria-label="Pilih Tema Warna">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="13.5" cy="6.5" r="0.5" fill="currentColor"></circle>
+            <circle cx="17.5" cy="10.5" r="0.5" fill="currentColor"></circle>
+            <circle cx="8.5" cy="7.5" r="0.5" fill="currentColor"></circle>
+            <circle cx="6.5" cy="12.5" r="0.5" fill="currentColor"></circle>
+            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
+          </svg>
+        </button>
+
+        <!-- Modal Melayang / Popover Pilihan Warna -->
+        <div id="themePopover" class="theme-popover">
+          <div class="theme-popover-header">Pilih Tema Warna</div>
+          <div class="theme-color-grid">
+            <button type="button" class="color-swatch burgundyswatch active" data-theme="burgundy" onclick="selectTheme('burgundy')" title="Burgundy (Default)"></button>
+            <button type="button" class="color-swatch greenswatch" data-theme="green" onclick="selectTheme('green')" title="Emerald Green"></button>
+            <button type="button" class="color-swatch blueswatch" data-theme="blue" onclick="selectTheme('blue')" title="Royal Blue"></button>
+            <button type="button" class="color-swatch orangeswatch" data-theme="orange" onclick="selectTheme('orange')" title="Sunset Orange"></button>
+            <button type="button" class="color-swatch purpleswatch" data-theme="purple" onclick="selectTheme('purple')" title="Purple"></button>
+            <button type="button" class="color-swatch goldswatch" data-theme="gold" onclick="selectTheme('gold')" title="Amber Gold"></button>
+            <button type="button" class="color-swatch blackswatch" data-theme="black" onclick="selectTheme('black')" title="Stealth Black"></button>
+            <button type="button" class="color-swatch whiteswatch" data-theme="white" onclick="selectTheme('white')" title="Pearl White"></button>
           </div>
         </div>
+      </div>
 
-        <div class="splash-steps-wrapper">
-          <div class="splash-step-item" id="stepSekolah">
-            <span class="step-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" stroke-width="2.5"></circle></svg></span>
-            <span class="step-label">Memuat profil sekolah...</span>
-          </div>
-          <div class="splash-step-item" id="stepSiswa">
-            <span class="step-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" stroke-width="2.5"></circle></svg></span>
-            <span class="step-label">Memuat database siswa aktif...</span>
-          </div>
-          <div class="splash-step-item" id="stepConfig">
-            <span class="step-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" stroke-width="2.5"></circle></svg></span>
-            <span class="step-label">Memuat konfigurasi presensi hari ini...</span>
-          </div>
-        </div>
-
-        <div class="splash-progress-container">
-          <div class="splash-progress-bar"></div>
-        </div>
-      </section>
-    </main>
+      <div id="totalHadirBox"><span>Masuk:</span><span id="totalHadirText">0</span></div>
+      <div id="totalPulangBox"><span>Pulang:</span><span id="totalPulangText">0</span></div>
+    </div>
   </div>
 
   <!-- MAIN SCANNER DASHBOARD -->
