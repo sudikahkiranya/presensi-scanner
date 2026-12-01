@@ -1,80 +1,98 @@
 /* ==========================================================================
-   CSS VARIABLE COLOR PALETTE (THEME ENGINE)
+   1. UNIFIED COLOR PALETTE ENGINE (8 EARTH-TONE THEMES + COMPATIBILITY ALIAS)
    ========================================================================== */
-:root, body, body[data-theme="burgundy"] {
-  --theme-primary: #824653;
-  --theme-primary-hover: #6F3945;
+:root,
+html[data-theme="burgundy"],
+body[data-theme="burgundy"] {
   --theme-glow-rgb: 130, 70, 83;
-  --theme-bg-canvas: #F5F0E7;
-  --theme-surface-soft: #F9F5EF;
-  --theme-border-soft: #E2C4BD;
+  --theme-glow: rgba(var(--theme-glow-rgb), 0.18);
+  --primary: #824653;
+  --primary-hover: #6F3945;
+  --primary-soft: #A66F7A;
+  --bg-page: #F5F0E7;
+  --text-dark: #1e293b;
+  --border-light: #cbd5e1;
 }
 
-body[data-theme="green"] {
-  --theme-primary: #15803d;
-  --theme-primary-hover: #166534;
-  --theme-glow-rgb: 22, 163, 74;
-  --theme-bg-canvas: #f0fdf4;
-  --theme-surface-soft: #f7fee7;
-  --theme-border-soft: #bbf7d0;
+html[data-theme="olive"],
+body[data-theme="olive"] {
+  --theme-glow-rgb: 91, 110, 73;
+  --primary: #5B6E49;
+  --primary-hover: #465638;
+  --primary-soft: #859972;
+  --bg-page: #F4F6F0;
 }
 
-body[data-theme="blue"] {
-  --theme-primary: #1d4ed8;
-  --theme-primary-hover: #1e40af;
-  --theme-glow-rgb: 37, 99, 235;
-  --theme-bg-canvas: #eff6ff;
-  --theme-surface-soft: #f0f9ff;
-  --theme-border-soft: #bfdbfe;
+html[data-theme="umber"],
+body[data-theme="umber"] {
+  --theme-glow-rgb: 110, 74, 54;
+  --primary: #6E4A36;
+  --primary-hover: #543727;
+  --primary-soft: #99715B;
+  --bg-page: #F7F2EE;
 }
 
-body[data-theme="orange"] {
-  --theme-primary: #c2410c;
-  --theme-primary-hover: #9a3412;
-  --theme-glow-rgb: 234, 88, 12;
-  --theme-bg-canvas: #fff7ed;
-  --theme-surface-soft: #fffbeb;
-  --theme-border-soft: #fed7aa;
+html[data-theme="ochre"],
+body[data-theme="ochre"] {
+  --theme-glow-rgb: 181, 124, 43;
+  --primary: #B57C2B;
+  --primary-hover: #91611E;
+  --primary-soft: #D4A359;
+  --bg-page: #FAF4E8;
 }
 
-body[data-theme="purple"] {
-  --theme-primary: #7e22ce;
-  --theme-primary-hover: #6b21a8;
-  --theme-glow-rgb: 147, 51, 234;
-  --theme-bg-canvas: #faf5ff;
-  --theme-surface-soft: #fcf5ff;
-  --theme-border-soft: #e9d5ff;
+html[data-theme="sage"],
+body[data-theme="sage"] {
+  --theme-glow-rgb: 78, 109, 99;
+  --primary: #4E6D63;
+  --primary-hover: #3B534B;
+  --primary-soft: #78968C;
+  --bg-page: #F1F5F3;
 }
 
-body[data-theme="gold"] {
-  --theme-primary: #b45309;
-  --theme-primary-hover: #92400e;
-  --theme-glow-rgb: 217, 119, 6;
-  --theme-bg-canvas: #fffbeb;
-  --theme-surface-soft: #fefce8;
-  --theme-border-soft: #fde68a;
+html[data-theme="denim"],
+body[data-theme="denim"] {
+  --theme-glow-rgb: 59, 91, 115;
+  --primary: #3B5B73;
+  --primary-hover: #2C4558;
+  --primary-soft: #6A89A1;
+  --bg-page: #F1F5F8;
 }
 
-body[data-theme="black"] {
-  --theme-primary: #1e293b;
-  --theme-primary-hover: #0f172a;
-  --theme-glow-rgb: 71, 85, 105;
-  --theme-bg-canvas: #f1f5f9;
-  --theme-surface-soft: #f8fafc;
-  --theme-border-soft: #cbd5e1;
+html[data-theme="espresso"],
+body[data-theme="espresso"] {
+  --theme-glow-rgb: 61, 54, 50;
+  --primary: #3D3632;
+  --primary-hover: #292421;
+  --primary-soft: #6B615B;
+  --bg-page: #F3F1EF;
 }
 
-body[data-theme="white"] {
-  --theme-primary: #475569;
-  --theme-primary-hover: #334155;
-  --theme-glow-rgb: 148, 163, 184;
-  --theme-bg-canvas: #ffffff;
-  --theme-surface-soft: #f8fafc;
-  --theme-border-soft: #e2e8f0;
+html[data-theme="stone"],
+body[data-theme="stone"] {
+  --theme-glow-rgb: 107, 101, 94;
+  --primary: #6B655E;
+  --primary-hover: #524D47;
+  --primary-soft: #969088;
+  --bg-page: #F5F3F0;
+}
+
+/* Alias otomatis agar seluruh class lama di Scanner tetap sinkron */
+:root,
+html[data-theme],
+body[data-theme] {
+  --theme-primary: var(--primary);
+  --theme-primary-hover: var(--primary-hover);
+  --theme-primary-soft: var(--primary-soft);
+  --theme-bg: var(--bg-page);
+  --theme-bg-canvas: var(--bg-page);
+  --theme-surface-soft: rgba(var(--theme-glow-rgb), 0.08);
+  --theme-border-soft: rgba(var(--theme-glow-rgb), 0.24);
+  --theme-ring: rgba(var(--theme-glow-rgb), 0.28);
 }
 
 /* ==========================================================================
-1. RESET, BASE STYLES & ANIMATIONS
+   2. RESET, BASE STYLES & ANIMATIONS
    ========================================================================== */
 *, *::before, *::after {
   box-sizing: border-box;
@@ -127,6 +145,10 @@ h1 {
 @keyframes flashRed { 0% { background: #fecaca; } 100% { background: var(--theme-bg-canvas); } }
 @keyframes popIn { 0% { transform: scale(0); } 100% { transform: scale(1); } }
 @keyframes spin { 100% { transform: rotate(360deg); } }
+@keyframes popoverFadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
 @keyframes pulseSyncTerracotta {
   0% { box-shadow: 0 0 0 0 rgba(221, 151, 135, 0.6); }
@@ -135,7 +157,7 @@ h1 {
 }
 
 /* ==========================================================================
-2. TOP HEADER BANNER & CONTROLS
+   3. TOP HEADER BANNER, ICON BUTTONS & THEME POPOVER
    ========================================================================== */
 #topHeaderBanner {
   width: 100%;
@@ -210,15 +232,6 @@ h1 {
   display: none;
 }
 
-#settingsBtn svg,
-#effectsToggleBtn svg,
-#themePickerBtn svg {
-  width: 18px;
-  height: 18px;
-  display: block;
-  flex-shrink: 0;
-}
-
 .left-controls {
   display: flex;
   align-items: center;
@@ -249,36 +262,48 @@ h1 {
 #totalHadirText { color: #16a34a; font-size: 18px; font-weight: 800; }
 #totalPulangText { color: #2563eb; font-size: 18px; font-weight: 800; }
 
+/* Unified Header Icon Buttons (Konfigurasi, Animasi, Palet Warna) */
 #settingsBtn,
-#effectsToggleBtn {
-  background: white;
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  border-radius: 50%;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  font-weight: 700;
-  font-size: 18px;
+#effectsToggleBtn,
+#themePickerBtn {
+  width: 38px !important;
+  height: 38px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  background: #ffffff !important;
+  border: none !important;
   cursor: pointer;
   user-select: none;
-  transition: background 0.2s ease, transform 0.2s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: none;
-  color: #334155;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+  color: var(--primary) !important;
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), background 0.2s ease, color 0.25s ease !important;
+  flex-shrink: 0;
   white-space: nowrap;
 }
 
 #settingsBtn:hover,
-#effectsToggleBtn:hover {
-  background: #f1f5f9;
-  transform: scale(1.05);
+#effectsToggleBtn:hover,
+#themePickerBtn:hover {
+  transform: scale(1.08) !important;
+  background: #ffffff !important;
+}
+
+#settingsBtn svg,
+#effectsToggleBtn svg,
+#themePickerBtn svg {
+  width: 19px;
+  height: 19px;
+  display: block;
+  flex-shrink: 0;
+  pointer-events: none;
 }
 
 #effectsToggleBtn.effects-on {
   background: #ffffff !important;
-  color: var(--theme-primary, #824653) !important;
+  color: var(--primary) !important;
 }
 
 #effectsToggleBtn.effects-off {
@@ -296,109 +321,90 @@ h1 {
 .sync-btn-active span { color: #ffffff !important; }
 .sync-btn-active:hover { background: #c88373 !important; transform: scale(1.05); }
 
-/* ==========================================================================
-   THEME PICKER BUTTON & POPOVER STYLES
-   ========================================================================== */
+/* Theme Picker Popover Card (Match Portal Izin Keluar & Portal Siswa) */
 .theme-picker-wrapper {
   position: relative;
   display: inline-block;
 }
 
-#themePickerBtn {
-  background: white;
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  border-radius: 50%;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  font-weight: 700;
-  font-size: 18px;
-  cursor: pointer;
-  user-select: none;
-  transition: background 0.2s ease, transform 0.2s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: none;
-  color: #334155;
-}
-
-#themePickerBtn:hover {
-  background: #f1f5f9;
-  transform: scale(1.05);
-}
-
 .theme-popover {
   position: absolute;
   top: calc(100% + 10px);
-  left: 50%;
-  transform: translateX(-50%) scale(0.95);
+  right: 0;
+  left: auto;
+  transform: none;
+  width: 212px !important;
   background: #ffffff;
-  border-radius: 14px;
-  padding: 14px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-  border: 1px solid #e2e8f0;
-  z-index: 1000;
-  width: 170px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.theme-popover.is-open {
+  border: 1px solid var(--border-light);
+  border-radius: 18px !important;
+  padding: 12px 14px 14px !important;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16);
+  z-index: 9500;
+  display: none;
   opacity: 1;
   pointer-events: auto;
-  transform: translateX(-50%) scale(1);
+  box-sizing: border-box;
 }
 
-.theme-popover-header {
-  font-size: 12px;
-  font-weight: 700;
-  color: #64748b;
-  margin-bottom: 10px;
-  text-align: center;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+.theme-popover.open,
+.theme-popover.is-open {
+  display: block;
+  animation: popoverFadeIn 0.18s ease;
 }
 
-.theme-color-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-  justify-items: center;
+.theme-popover-title {
+  text-align: center !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  color: var(--text-dark) !important;
+  margin-bottom: 10px !important;
 }
 
-.color-swatch {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  border: 2px solid #ffffff;
-  box-shadow: 0 0 0 1px #cbd5e1;
+.theme-swatches-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, 32px) !important;
+  gap: 8px !important;
+  justify-content: center !important;
+}
+
+.theme-swatch-btn {
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  padding: 2px !important;
+  border-radius: 50% !important;
+  border: 2px solid #ffffff !important;
+  background: #ffffff !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  padding: 0;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.14) !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease !important;
 }
 
-.color-swatch:hover {
-  transform: scale(1.15);
+.theme-swatch-btn:hover {
+  background: #ffffff !important;
+  transform: scale(1.06) !important;
 }
 
-.color-swatch.active {
-  box-shadow: 0 0 0 2px var(--theme-primary) !important;
-  transform: scale(1.1);
+.theme-swatch-btn.active,
+.theme-swatch-btn.is-active {
+  background: #ffffff !important;
+  border: 2px solid #ffffff !important;
+  box-shadow: 0 0 0 2px var(--primary) !important;
 }
 
-.burgundyswatch { background: #824653; }
-.greenswatch { background: #15803d; }
-.blueswatch { background: #1d4ed8; }
-.orangeswatch { background: #c2410c; }
-.purpleswatch { background: #7e22ce; }
-.goldswatch { background: #b45309; }
-.blackswatch { background: #1e293b; }
-.whiteswatch { background: #f8fafc; }
+.swatch-circle {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 50% !important;
+  display: block !important;
+  flex-shrink: 0;
+}
 
 /* ==========================================================================
-3. DASHBOARD & SCANNER CARD
+   4. DASHBOARD & SCANNER CARD
    ========================================================================== */
 .dashboard-container {
   width: 100%;
@@ -840,7 +846,7 @@ input#nis:focus {
 }
 
 /* ==========================================================================
-4. KARTU REKAP KELAS & JURUSAN
+   5. KARTU REKAP KELAS & JURUSAN
    ========================================================================== */
 .jurusan-card-fixed {
   min-height: 520px;
@@ -988,7 +994,7 @@ body.effects-disabled .idle-container {
 }
 
 /* ==========================================================================
-5. HALL OF FAME
+   6. HALL OF FAME
    ========================================================================== */
 .hall-of-fame-card {
   width: 100%;
@@ -1119,7 +1125,7 @@ body.effects-disabled .idle-container {
 @keyframes opacityOnlyFade { from { opacity: 0.5; } to { opacity: 1; } }
 
 /* ==========================================================================
-6. SETTINGS MODAL & FORM CONTROLS
+   7. SETTINGS MODAL & FORM CONTROLS
    ========================================================================== */
 .settings-modal-backdrop {
   position: fixed;
@@ -1550,7 +1556,7 @@ body.effects-disabled .idle-container {
 .config-jam-switch-option:focus-visible { outline: 2px solid var(--theme-primary); outline-offset: 2px; }
 
 /* ==========================================================================
-7. PROTECTION TAB STYLES
+   8. PROTECTION TAB STYLES
    ========================================================================== */
 .protection-compact-header {
   display: flex;
@@ -1615,7 +1621,7 @@ body.effects-disabled .idle-container {
 .protection-label-desc { color: #64748b; font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* ==========================================================================
-8. EXPORT TAB STYLES
+   9. EXPORT TAB STYLES
    ========================================================================== */
 .export-panel {
   display: flex;
@@ -1663,7 +1669,7 @@ body.effects-disabled .idle-container {
 .export-backup-button { width: auto; max-width: 100%; padding: 12px 20px; }
 
 /* ==========================================================================
-9. TOAST NOTIFICATION & CUSTOM ALERTS
+   10. TOAST NOTIFICATION & CUSTOM ALERTS
    ========================================================================== */
 #appToast {
   position: fixed;
@@ -1745,7 +1751,7 @@ body.effects-disabled .idle-container {
 #customAlertModal button[onclick="closeCustomAlert()"] { width: 100%; min-height: 42px; padding: 10px 16px; }
 
 /* ==========================================================================
-10. RESPONSIVE & MEDIA QUERIES
+   11. RESPONSIVE & MEDIA QUERIES
    ========================================================================== */
 @media (min-width: 769px) {
   #scanArea.dashboard-container {
@@ -1876,7 +1882,7 @@ body.effects-disabled .idle-container {
 }
 
 /* ==========================================================================
-   INITIAL BOOT SPLASH SCREEN
+   12. INITIAL BOOT SPLASH SCREEN
    ========================================================================== */
 #initialSplashLoader {
   position: fixed;

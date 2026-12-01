@@ -149,15 +149,28 @@ function toggleThemePopover(event) {
   }
 }
 
+const LEGACY_THEME_MAP = {
+  green: "olive",
+  blue: "denim",
+  orange: "umber",
+  purple: "burgundy",
+  gold: "ochre",
+  black: "espresso",
+  white: "stone"
+};
+
 function selectTheme(themeName, isUserAction = true) {
-  const cleanTheme = String(themeName).toLowerCase();
-  
-  // Pasang Atribut data-theme ke Tag <body>
+  const rawTheme = String(themeName || "burgundy").toLowerCase().trim();
+  const cleanTheme = LEGACY_THEME_MAP[rawTheme] || rawTheme;
+
+  document.documentElement.setAttribute("data-theme", cleanTheme);
   document.body.setAttribute("data-theme", cleanTheme);
 
-  // Update State Aktif pada Swatch Bulatan Popover
-  document.querySelectorAll(".color-swatch").forEach(swatch => {
-    swatch.classList.toggle("active", swatch.dataset.theme === cleanTheme);
+  document.querySelectorAll(".theme-swatch-btn, .color-swatch").forEach(swatch => {
+    const val = swatch.dataset.themeVal || swatch.dataset.theme;
+    const isMatch = val === cleanTheme;
+    swatch.classList.toggle("active", isMatch);
+    swatch.classList.toggle("is-active", isMatch);
   });
 
   if (isUserAction) {
@@ -166,14 +179,12 @@ function selectTheme(themeName, isUserAction = true) {
     } catch (e) {}
 
     const popover = document.getElementById("themePopover");
-    if (popover) popover.classList.remove("is-open");
+    if (popover) popover.classList.remove("is-open", "open");
 
     if (window.settingsAdminToken) {
       runGasApi("saveSystemTheme", { theme: cleanTheme, token: window.settingsAdminToken })
         .catch(e => console.warn("Sync tema ke server gagal:", e));
     }
-
-    showToast(`Tema visual diubah ke ${cleanTheme.toUpperCase()}!`, "info");
   }
 }
 
