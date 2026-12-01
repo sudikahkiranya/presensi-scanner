@@ -2082,12 +2082,12 @@ function flashError() {
 
 function updateClock() {
   const now = new Date();
-  const timeStr = now.toTimeString().split(' ')[0];
+  const timeStr = now.toTimeString().slice(0, 8);
   const clockEl = document.getElementById("idleClockText");
   const dateEl = document.getElementById("idleDateText");
 
-  if (clockEl) clockEl.innerText = timeStr;
-  if (dateEl) dateEl.innerText = getIndonesianDateString(now);
+  if (clockEl) clockEl.textContent = timeStr;
+  if (dateEl) dateEl.textContent = getIndonesianDateString(now);
 
   const hours = now.getHours() % 12;
   const minutes = now.getMinutes();
@@ -2097,9 +2097,9 @@ function updateClock() {
   const minDeg = minutes * 6 + seconds * 0.1;
   const hourDeg = hours * 30 + minutes * 0.5;
 
-  const hourEl = document.getElementById("scannerClockHourHand");
-  const minEl = document.getElementById("scannerClockMinuteHand");
-  const secEl = document.getElementById("scannerClockSecondHand");
+  const hourEl = document.getElementById("clockHourHand");
+  const minEl = document.getElementById("clockMinuteHand");
+  const secEl = document.getElementById("clockSecondHand");
 
   if (hourEl) hourEl.style.transform = `rotate(${hourDeg}deg)`;
   if (minEl) minEl.style.transform = `rotate(${minDeg}deg)`;

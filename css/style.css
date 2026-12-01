@@ -74,9 +74,9 @@ body[data-theme="white"] {
 }
 
 /* ==========================================================================
-   1. RESET, BASE STYLES & ANIMATIONS
+1. RESET, BASE STYLES & ANIMATIONS
    ========================================================================== */
-* {
+*, *::before, *::after {
   box-sizing: border-box;
 }
 
@@ -87,7 +87,6 @@ html, body {
   min-height: 0;
   max-height: 100dvh;
   overflow: hidden !important;
-  box-sizing: border-box;
 }
 
 body {
@@ -100,13 +99,12 @@ body {
   align-items: center;
 }
 
-.main-wrapper, 
+.main-wrapper,
 .app-container {
   height: 100vh;
   display: flex;
   flex-direction: column;
   padding: 12px 16px;
-  box-sizing: border-box;
   overflow: hidden;
 }
 
@@ -137,7 +135,7 @@ h1 {
 }
 
 /* ==========================================================================
-   2. TOP HEADER BANNER & CONTROLS
+2. TOP HEADER BANNER & CONTROLS
    ========================================================================== */
 #topHeaderBanner {
   width: 100%;
@@ -174,9 +172,8 @@ h1 {
   gap: 12px;
 }
 
-#clockBox, 
-#statusBar, 
-#totalHadirBox, 
+#statusBar,
+#totalHadirBox,
 #totalPulangBox {
   background: white;
   padding: 6px 16px;
@@ -186,7 +183,6 @@ h1 {
   transition: all 0.3s ease;
 }
 
-#clockBox { font-size: 15px; color: #334155; }
 #statusBar { font-size: 13px; user-select: none; }
 
 #totalHadirBox, #totalPulangBox {
@@ -351,7 +347,7 @@ h1 {
 .whiteswatch { background: #f8fafc; }
 
 /* ==========================================================================
-   3. DASHBOARD & SCANNER CARD
+3. DASHBOARD & SCANNER CARD
    ========================================================================== */
 .dashboard-container {
   width: 100%;
@@ -372,7 +368,6 @@ h1 {
   gap: 12px;
   min-height: 0;
   align-items: stretch;
-  box-sizing: border-box;
 }
 
 #scanArea > .scanner-card-fixed,
@@ -380,7 +375,6 @@ h1 {
   height: 100% !important;
   min-height: 0 !important;
   align-self: stretch;
-  box-sizing: border-box;
   min-width: 0;
 }
 
@@ -389,7 +383,6 @@ h1 {
   border-radius: 16px;
   box-shadow: 0 8px 22px rgba(74, 58, 30, 0.10), 0 2px 6px rgba(15, 23, 42, 0.04);
   padding: 24px 30px;
-  box-sizing: border-box;
   position: relative;
 }
 
@@ -524,6 +517,110 @@ input#nis:focus {
   animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
+/* ==========================================================================
+   SCANNER IDLE ANALOG CLOCK (MATCH PORTAL IZIN KELUAR)
+   ========================================================================== */
+.idle-analog-clock {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  margin: 0 auto 20px auto;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 4px solid #f8fafc;
+  box-shadow:
+    0 14px 34px rgba(15, 23, 42, 0.08),
+    0 0 0 1.5px var(--theme-border-soft, rgba(130, 70, 83, 0.16));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.analog-watermark-logo {
+  position: absolute;
+  width: 98px;
+  height: 98px;
+  object-fit: contain;
+  opacity: 0.13;
+  pointer-events: none;
+  user-select: none;
+}
+
+.analog-clock-svg {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.clock-face {
+  fill: none;
+  stroke: #e2e8f0;
+  stroke-width: 1.8;
+}
+
+.clock-tick-major {
+  stroke: #475569;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.clock-tick-minor {
+  fill: #cbd5e1;
+}
+
+.clock-hand-hour,
+.clock-hand-minute,
+.clock-hand-second {
+  transform-origin: 60px 60px;
+  stroke-linecap: round;
+}
+
+.clock-hand-hour {
+  stroke: #1e293b;
+  stroke-width: 3.4;
+}
+
+.clock-hand-minute {
+  stroke: #334155;
+  stroke-width: 2.2;
+}
+
+.clock-hand-second {
+  stroke: var(--theme-primary, #824653);
+  stroke-width: 1.4;
+}
+
+.clock-center-dot {
+  fill: var(--theme-primary, #824653);
+  stroke: #ffffff;
+  stroke-width: 1.2;
+}
+
+.idle-date-text {
+  font-size: 15px;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.idle-clock-digital {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 24px;
+  border-radius: 999px;
+  background: var(--theme-surface-soft);
+  border: 1.5px solid var(--theme-border-soft);
+  color: var(--theme-primary);
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
 .scan-split-container {
   display: flex;
   align-items: center;
@@ -606,7 +703,7 @@ input#nis:focus {
 
 .sync-overlay {
   position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
+  inset: 0;
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(6px);
   border-radius: 16px;
@@ -653,7 +750,6 @@ input#nis:focus {
   margin: 40px auto 0 auto;
   width: 100%;
   text-align: center;
-  box-sizing: border-box;
 }
 
 #loader h1 {
@@ -673,7 +769,6 @@ input#nis:focus {
   overflow: hidden;
   position: relative;
   border: 1px solid var(--theme-border-soft) !important;
-  box-sizing: border-box;
 }
 
 .progress-bar {
@@ -694,7 +789,7 @@ input#nis:focus {
 }
 
 /* ==========================================================================
-   4. KARTU REKAP KELAS & JURUSAN
+4. KARTU REKAP KELAS & JURUSAN
    ========================================================================== */
 .jurusan-card-fixed {
   min-height: 520px;
@@ -718,7 +813,6 @@ input#nis:focus {
   width: 100% !important;
   height: 100% !important;
   max-height: 100% !important;
-  box-sizing: border-box !important;
   padding: 4px !important;
   display: flex !important;
   flex-direction: row !important;
@@ -741,7 +835,6 @@ input#nis:focus {
   border: none !important;
   border-radius: 0 !important;
   padding: 0 !important;
-  box-sizing: border-box !important;
   gap: 6px !important;
   align-self: center !important;
 }
@@ -779,7 +872,6 @@ input#nis:focus {
   transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease, border-color 0.3s ease;
   will-change: transform;
   width: 100%;
-  box-sizing: border-box;
   padding: 5px 7px;
 }
 
@@ -820,7 +912,7 @@ input#nis:focus {
   width: 100%; min-height: 100%;
   display: flex; flex-direction: column;
   align-items: center; justify-content: center;
-  text-align: center; box-sizing: border-box;
+  text-align: center;
   padding: 10px; gap: 3px;
 }
 
@@ -833,7 +925,6 @@ body.effects-disabled .kelas-item-compact,
 body.effects-disabled .mini-bar-fill,
 body.effects-disabled .scan-split-container,
 body.effects-disabled .idle-container,
-body.effects-disabled .analog-hand-group,
 body.effects-disabled #scanResultBox * {
   animation: none !important;
   transition: none !important;
@@ -846,10 +937,10 @@ body.effects-disabled .idle-container {
 }
 
 /* ==========================================================================
-   5. HALL OF FAME
+5. HALL OF FAME
    ========================================================================== */
 .hall-of-fame-card {
-  width: 100%; 
+  width: 100%;
   max-width: 100%;
   height: 148px !important;
   min-height: 148px !important;
@@ -858,12 +949,11 @@ body.effects-disabled .idle-container {
   background: #fff;
   border-radius: 16px;
   box-shadow: 0 8px 22px rgba(74, 58, 30, 0.10), 0 2px 6px rgba(15, 23, 42, 0.04);
-  box-sizing: border-box;
-  display: flex; 
+  display: flex;
   flex-direction: row;
-  justify-content: stretch; 
+  justify-content: stretch;
   align-items: center;
-  gap: 16px; 
+  gap: 16px;
   z-index: 10;
   position: relative;
   grid-column: span 2;
@@ -876,7 +966,6 @@ body.effects-disabled .idle-container {
   align-items: center; justify-content: center;
   gap: 10px; padding: 0 16px 0 0;
   text-align: center; border-right: 1px solid #e2e8f0;
-  box-sizing: border-box;
 }
 
 .hof-inline-title { display: flex; align-items: center; justify-content: center; gap: 7px; flex-wrap: wrap; }
@@ -886,17 +975,17 @@ body.effects-disabled .idle-container {
 .hof-label-gray-date { font-weight: 600; color: #64748b; }
 
 .hof-3col-grid {
-  flex: 1 1 auto; 
-  min-width: 0; 
+  flex: 1 1 auto;
+  min-width: 0;
   height: 100%;
   width: 100%;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, max-content));
   grid-template-rows: repeat(5, minmax(0, auto));
   grid-auto-flow: column;
-  align-content: center; 
+  align-content: center;
   align-items: center;
-  justify-content: center; 
+  justify-content: center;
   justify-items: stretch;
   gap: 4px clamp(32px, 4vw, 64px);
   margin-inline: auto;
@@ -959,14 +1048,14 @@ body.effects-disabled .idle-container {
   display: flex; flex-direction: row;
   align-items: center; justify-content: center;
   text-align: left; gap: 18px;
-  margin: auto; padding: 12px 20px; box-sizing: border-box;
+  margin: auto; padding: 12px 20px;
 }
 
 .hof-idle-copy { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 5px; }
 .hof-idle-state img { flex: 0 0 auto; width: min(150px, 28%); max-height: 100px; object-fit: contain; }
 
 .hall-of-fame-card.hof-idle-mode {
-  justify-content: center; 
+  justify-content: center;
   align-items: center;
   height: 148px !important;
 }
@@ -979,11 +1068,11 @@ body.effects-disabled .idle-container {
 @keyframes opacityOnlyFade { from { opacity: 0.5; } to { opacity: 1; } }
 
 /* ==========================================================================
-   6. SETTINGS MODAL & FORM CONTROLS
+6. SETTINGS MODAL & FORM CONTROLS
    ========================================================================== */
 .settings-modal-backdrop {
   position: fixed;
-  top: 0; left: 0; right: 0; bottom: 0;
+  inset: 0;
   background: rgba(15, 23, 42, 0.78) !important;
   backdrop-filter: blur(6px) !important;
   display: flex;
@@ -994,7 +1083,6 @@ body.effects-disabled .idle-container {
   pointer-events: none;
   transition: all 0.25s ease;
   padding: 16px;
-  box-sizing: border-box;
 }
 
 .settings-modal-backdrop.active {
@@ -1011,7 +1099,6 @@ body.effects-disabled .idle-container {
   transform: scale(0.9);
   transition: transform 0.25s ease;
   text-align: left;
-  box-sizing: border-box;
   overflow: hidden;
 }
 
@@ -1256,7 +1343,7 @@ body.effects-disabled .idle-container {
   margin-bottom: 4px;
 }
 
-.form-group input, 
+.form-group input,
 .form-group input[type="time"],
 .form-group input[type="number"],
 .form-input {
@@ -1283,7 +1370,7 @@ body.effects-disabled .idle-container {
 }
 
 #settingsModal .settings-fields-grid .form-group { min-width: 0; }
-#settingsModal .settings-fields-grid input[type="time"] { width: 100%; min-width: 0; box-sizing: border-box; }
+#settingsModal .settings-fields-grid input[type="time"] { width: 100%; min-width: 0; }
 
 .config-info {
   margin-bottom: 12px;
@@ -1412,7 +1499,7 @@ body.effects-disabled .idle-container {
 .config-jam-switch-option:focus-visible { outline: 2px solid var(--theme-primary); outline-offset: 2px; }
 
 /* ==========================================================================
-   7. PROTECTION TAB STYLES
+7. PROTECTION TAB STYLES
    ========================================================================== */
 .protection-compact-header {
   display: flex;
@@ -1477,7 +1564,7 @@ body.effects-disabled .idle-container {
 .protection-label-desc { color: #64748b; font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* ==========================================================================
-   8. EXPORT TAB STYLES
+8. EXPORT TAB STYLES
    ========================================================================== */
 .export-panel {
   display: flex;
@@ -1525,7 +1612,7 @@ body.effects-disabled .idle-container {
 .export-backup-button { width: auto; max-width: 100%; padding: 12px 20px; }
 
 /* ==========================================================================
-   9. TOAST NOTIFICATION & CUSTOM ALERTS
+9. TOAST NOTIFICATION & CUSTOM ALERTS
    ========================================================================== */
 #appToast {
   position: fixed;
@@ -1607,7 +1694,7 @@ body.effects-disabled .idle-container {
 #customAlertModal button[onclick="closeCustomAlert()"] { width: 100%; min-height: 42px; padding: 10px 16px; }
 
 /* ==========================================================================
-   10. RESPONSIVE & MEDIA QUERIES
+10. RESPONSIVE & MEDIA QUERIES
    ========================================================================== */
 @media (min-width: 769px) {
   #scanArea.dashboard-container {
@@ -1639,59 +1726,59 @@ body.effects-disabled .idle-container {
 @media (max-width: 900px) {
   html, body { height: auto; max-height: none; overflow: auto !important; }
   body { min-height: 100dvh; padding: 0 12px 16px; }
-  
+
   #scanArea.dashboard-container {
     flex: 0 0 auto; height: auto; overflow: visible;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto auto;
   }
-  
+
   #scanArea > .scanner-card-fixed,
   #scanArea > .jurusan-card-fixed { min-height: 360px; height: auto !important; }
 
   #scanArea > .hall-of-fame-card { grid-column: 1; min-height: 190px !important; flex-direction: column; gap: 10px; }
   .hof-top-header { flex: 0 0 auto; width: 100%; border-right: 0; border-bottom: 1px solid #e2e8f0; padding: 0 0 8px; }
   .hof-sub-label-box { flex-direction: row; flex-wrap: wrap; }
-  
+
   .hof-3col-grid {
     width: 100%;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: none; grid-auto-flow: row;
     justify-content: stretch; gap: 7px 12px; margin-inline: 0;
   }
-  
+
   .hof-item-clean { grid-template-columns: 22px minmax(0, var(--hof-name-width, 24ch)) auto auto; column-gap: 4px; font-size: 12px; }
   .hof-class-tag, .hof-time-tag { font-size: 11px; }
-  
+
   .hall-of-fame-card.hof-compact-mode { align-items: stretch; flex-direction: row; gap: 10px; }
   .hall-of-fame-card.hof-compact-mode .hof-top-header { width: 34%; max-width: none; flex: 0 0 34%; border-right: 1px solid #e2e8f0; border-bottom: 0; padding: 0 8px 0 0; }
   .hall-of-fame-card.hof-compact-mode .hof-3col-grid { flex: 1 1 auto; width: auto; }
   .hall-of-fame-card.hof-compact-mode .hof-item-clean { grid-template-columns: 20px minmax(0, var(--hof-name-width, 24ch)) auto auto; }
-  
+
   #scanArea > .jurusan-card-fixed { justify-content: flex-start; }
 }
 
 @media (max-width: 600px) {
   #settingsModal { padding: 10px; }
-  
+
   #settingsModal.pin-mode .settings-modal-box {
     width: min(360px, calc(100vw - 20px)) !important;
     max-width: 360px !important;
     padding: 18px !important;
   }
-  
+
   #settingsModal.settings-mode .settings-modal-box {
     width: calc(100vw - 20px) !important;
     max-width: none !important;
     max-height: 92dvh !important;
     padding: 16px !important;
   }
-  
+
   #settingsModal .settings-fields-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
   #settingsModal .settings-scroll-area { max-height: calc(92dvh - 245px); padding-right: 5px; }
   #settingsModal .settings-main-tabs { gap: 5px; }
   #settingsModal .settings-main-tabs .modal-tab-btn { padding: 10px 4px; font-size: 11px; }
-  
+
   #settingsModal .settings-footer .btn-cancel,
   #settingsModal .settings-footer .btn-save,
   #settingsModal.pin-mode #pinStep .btn-cancel,
@@ -1699,32 +1786,32 @@ body.effects-disabled .idle-container {
     min-width: 88px;
     padding: 10px 14px;
   }
-  
+
   .settings-title { font-size: 16px; }
   .settings-time-subtabs { gap: 4px; }
   .settings-time-subtabs .modal-subtab-btn { padding: 9px 3px; font-size: 10px; }
-  
+
   .protection-checklist-group { gap: 6px; }
   .protection-check-row { padding: 8px 10px; }
   .protection-quick-links { gap: 4px; }
-  
+
   .export-panel { min-height: 250px; padding: 20px 14px; }
   .export-backup-button { width: 100%; }
 }
 
 @media (max-width: 480px) {
   #appToast { top: 12px; right: 12px; left: 12px; min-width: 0; max-width: none; }
-  
+
   #customAlertModal .settings-modal-box {
     width: calc(100vw - 32px) !important;
     padding: 22px 18px 18px !important;
   }
-  
+
   .config-jam-toggle-row { align-items: flex-start; }
   .config-jam-switch-option { min-width: 42px; padding: 7px 9px; }
   .scanner-config-indicators { gap: 4px; }
   .scanner-config-indicator { padding: 5px; }
-  
+
   .hof-idle-state { gap: 12px; padding: 10px; }
   .hof-idle-state img { width: 30%; max-height: 78px; }
   .hof-idle-state strong { font-size: 14px; }
@@ -1748,7 +1835,6 @@ body.effects-disabled .idle-container {
   align-items: center;
   justify-content: center;
   padding: 28px;
-  box-sizing: border-box;
   font-family: 'Inter', 'Roboto', sans-serif;
   color: #34272B;
   background:
@@ -1781,7 +1867,6 @@ body.effects-disabled .idle-container {
   display: flex;
   align-items: flex-end;
   padding: 22px;
-  box-sizing: border-box;
   isolation: isolate;
 }
 
@@ -1801,9 +1886,9 @@ body.effects-disabled .idle-container {
   z-index: -1;
 }
 
-#initialSplashLoader .visual-copy { 
-  color: #fff; 
-  text-shadow: 0 2px 12px rgba(0,0,0,.3); 
+#initialSplashLoader .visual-copy {
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0,0,0,.3);
 }
 
 #initialSplashLoader .login-content {
@@ -1812,7 +1897,6 @@ body.effects-disabled .idle-container {
   justify-content: center !important;
   align-items: flex-start !important;
   padding: 36px 36px !important;
-  box-sizing: border-box !important;
   width: 100% !important;
 }
 
@@ -1935,134 +2019,4 @@ body.effects-disabled .idle-container {
   }
   #initialSplashLoader .login-visual { min-height: 180px; padding: 20px; }
   #initialSplashLoader .login-content { padding: 28px clamp(20px, 6vw, 40px) 24px !important; }
-}
-
-/* ==========================================================================
-   SCANNER IDLE ANALOG CLOCK + SCHOOL LOGO WATERMARK
-   ========================================================================== */
-.scanner-idle-clock-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  margin: 4px auto 8px;
-}
-
-.analog-clock-frame {
-  position: relative;
-  width: 210px;
-  height: 210px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at center,
-    rgba(255, 255, 255, 0.96) 55%,
-    rgba(var(--theme-glow-rgb, 130, 70, 83), 0.06) 100%
-  );
-  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 12px;
-}
-
-.analog-watermark-logo {
-  position: relative;
-  z-index: 1;
-  width: 82px;
-  height: 82px;
-  object-fit: contain;
-  opacity: 0.16;
-  pointer-events: none;
-  user-select: none;
-}
-
-.analog-clock-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 2;
-  pointer-events: none;
-}
-
-.analog-ring-outer {
-  fill: none;
-  stroke: var(--theme-primary, #824653);
-  stroke-opacity: 0.25;
-  stroke-width: 2.5;
-}
-
-.analog-ring-inner {
-  fill: none;
-  stroke: rgba(148, 163, 184, 0.22);
-  stroke-width: 1;
-}
-
-.analog-tick-major {
-  stroke: var(--theme-primary, #824653);
-  stroke-width: 3;
-  stroke-linecap: round;
-}
-
-.analog-tick-minor {
-  fill: #94a3b8;
-}
-
-.analog-hand-group {
-  transform-origin: 100px 100px;
-  transition: transform 0.12s cubic-bezier(0.4, 2.2, 0.55, 1);
-}
-
-.analog-hand-hour {
-  stroke: #1e293b;
-  stroke-width: 4.5;
-  stroke-linecap: round;
-}
-
-.analog-hand-minute {
-  stroke: #334155;
-  stroke-width: 3;
-  stroke-linecap: round;
-}
-
-.analog-hand-second {
-  stroke: var(--theme-primary, #824653);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-}
-
-.analog-center-cap {
-  fill: var(--theme-primary, #824653);
-}
-
-.analog-center-dot {
-  fill: #ffffff;
-}
-
-.idle-date-text {
-  font-size: 14px;
-  font-weight: 700;
-  color: #64748b;
-  margin-bottom: 8px;
-  text-align: center;
-}
-
-.idle-clock-digital {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 8px 24px;
-  border-radius: 999px;
-  background: rgba(var(--theme-glow-rgb, 130, 70, 83), 0.08);
-  border: 1.5px solid rgba(var(--theme-glow-rgb, 130, 70, 83), 0.24);
-  color: var(--theme-primary, #824653);
-  font-size: 26px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  line-height: 1.1;
-  font-variant-numeric: tabular-nums;
-}
-
-body.effects-disabled .analog-hand-group {
-  transition: none !important;
 }
