@@ -163,45 +163,48 @@ h1 {
   width: 100%;
   max-width: 1280px;
   background: var(--theme-primary) !important;
-  transition: background 0.3s ease;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
   border-radius: 0 0 16px 16px;
-  padding: 18px 30px;
+  padding: 14px 30px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  border-top: none;
   border-bottom: 4px solid #ffffff;
   border-left: 4px solid #ffffff;
   border-right: 4px solid #ffffff;
   margin-top: 0;
   z-index: 999;
   flex: 0 0 auto;
+  box-sizing: border-box;
 }
 
 .brand-title {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
   color: #ffffff;
 }
 
 .header-logo-badge {
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
   border-radius: 50%;
   background: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
   overflow: hidden;
-  padding: 5px;
+  padding: 0;
 }
 
 .header-logo-img {
-  width: 100%;
-  height: 100%;
+  width: 40px;
+  height: 40px;
   object-fit: contain;
   display: block;
 }
@@ -210,21 +213,23 @@ h1 {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  line-height: 1.18;
   gap: 2px;
 }
 
 .header-main-title {
-  font-size: 20px;
+  margin: 0;
+  font-size: 17px;
   font-weight: 700;
+  line-height: 1.2;
   color: #ffffff;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
 }
 
 .header-sub-title {
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.2;
+  color: rgba(255, 255, 255, 0.8);
   letter-spacing: 0;
 }
 
@@ -575,7 +580,7 @@ input#nis:focus {
 }
 
 /* ==========================================================================
-   SCANNER IDLE ANALOG CLOCK (SOFT DIAL FILL + SMOOTH DEPTH SHADOW)
+   SCANNER IDLE ANALOG CLOCK (IVORY DIAL + DEEP SHADOW)
    ========================================================================== */
 .idle-analog-clock {
   position: relative;
@@ -583,20 +588,21 @@ input#nis:focus {
   height: 220px;
   margin: 0 auto 20px auto;
   border-radius: 50%;
-  /* Isi dial pakai warna canvas hangat (--bg-page) + gradasi halus biar kontras dari kartu putih */
+  /* Putih gading (ivory) bersih dengan gradasi lembut di tepian */
   background: radial-gradient(
-    circle at 50% 38%,
-    var(--bg-page) 0%,
-    color-mix(in srgb, var(--bg-page) 82%, var(--primary) 18%) 100%
+    circle at 50% 40%,
+    #FDFBF7 0%,
+    #F7F3EB 68%,
+    #EDE6D8 100%
   );
-  /* Bingkai luar tegas + ring dalam tipis */
+  /* Bingkai luar tegas sesuai warna tema */
   border: 6px solid var(--primary);
-  /* Kombinasi shadow dalam (recessed dial) & shadow luar yang smooth */
+  /* Shadow dalam & luar dipertegas biar jam terlihat menonjol dari kartu putih */
   box-shadow:
-    inset 0 4px 12px rgba(15, 23, 42, 0.16),
-    inset 0 -2px 6px rgba(255, 255, 255, 0.65),
-    0 12px 28px rgba(15, 23, 42, 0.14),
-    0 4px 10px rgba(var(--theme-glow-rgb), 0.18);
+    inset 0 5px 14px rgba(15, 23, 42, 0.22),
+    inset 0 -3px 8px rgba(255, 255, 255, 0.8),
+    0 14px 32px rgba(15, 23, 42, 0.24),
+    0 6px 14px rgba(15, 23, 42, 0.14);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -607,7 +613,7 @@ input#nis:focus {
   width: 96px;
   height: 96px;
   object-fit: contain;
-  opacity: 0.17;
+  opacity: 0.16;
   pointer-events: none;
   user-select: none;
 }
@@ -621,7 +627,7 @@ input#nis:focus {
 
 .clock-face {
   fill: none;
-  stroke: rgba(15, 23, 42, 0.14);
+  stroke: rgba(15, 23, 42, 0.16);
   stroke-width: 1.8;
 }
 
