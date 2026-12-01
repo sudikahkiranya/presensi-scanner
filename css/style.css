@@ -575,7 +575,7 @@ input#nis:focus {
 }
 
 /* ==========================================================================
-   SCANNER IDLE ANALOG CLOCK (MATCH PORTAL IZIN KELUAR)
+   SCANNER IDLE ANALOG CLOCK (HIGH-CONTRAST UNTUK MONITOR STANDAR)
    ========================================================================== */
 .idle-analog-clock {
   position: relative;
@@ -583,11 +583,13 @@ input#nis:focus {
   height: 220px;
   margin: 0 auto 20px auto;
   border-radius: 50%;
-  background: #ffffff;
-  border: 4px solid #f8fafc;
+  /* Latar jam diberi tint lembut sesuai tema aktif + gradasi halus */
+  background: radial-gradient(circle at 50% 42%, #ffffff 45%, var(--theme-surface-soft) 100%);
+  /* Bingkai luar tegas berwarna tema + ring dalam abu-abu jelas */
+  border: 6px solid var(--primary);
   box-shadow:
-    0 14px 34px rgba(15, 23, 42, 0.08),
-    0 0 0 1.5px var(--theme-border-soft, rgba(130, 70, 83, 0.16));
+    inset 0 2px 6px rgba(15, 23, 42, 0.12),
+    0 8px 20px rgba(15, 23, 42, 0.12);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -595,10 +597,10 @@ input#nis:focus {
 
 .analog-watermark-logo {
   position: absolute;
-  width: 98px;
-  height: 98px;
+  width: 96px;
+  height: 96px;
   object-fit: contain;
-  opacity: 0.13;
+  opacity: 0.16;
   pointer-events: none;
   user-select: none;
 }
@@ -612,18 +614,18 @@ input#nis:focus {
 
 .clock-face {
   fill: none;
-  stroke: #e2e8f0;
-  stroke-width: 1.8;
+  stroke: #cbd5e1;
+  stroke-width: 2;
 }
 
 .clock-tick-major {
-  stroke: #475569;
-  stroke-width: 2.2;
+  stroke: #1e293b;
+  stroke-width: 2.6;
   stroke-linecap: round;
 }
 
 .clock-tick-minor {
-  fill: #cbd5e1;
+  fill: #64748b;
 }
 
 .clock-hand-hour,
