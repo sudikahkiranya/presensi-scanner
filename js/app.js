@@ -113,6 +113,22 @@ function applySystemConfigToUI(cfg = systemConfig) {
       imgEl.style.display = "none";
     }
   });
+
+  const faviconEl = document.getElementById("appFavicon");
+  if (faviconEl) {
+    if (logoUrl) {
+      faviconEl.setAttribute("href", logoUrl);
+    } else {
+      faviconEl.setAttribute(
+        "href",
+        "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+      );
+    }
+  }
+
+  if (schoolName) {
+    document.title = `Presensi Siswa | ${schoolName}`;
+  }
 }
 
 function initThemeEngine() {
