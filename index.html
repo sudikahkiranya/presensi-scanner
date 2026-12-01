@@ -77,6 +77,44 @@
     </div>
   </div>
 
+  <!-- INITIAL FULL-SCREEN BOOT SPLASH -->
+  <div id="initialSplashLoader">
+    <main class="container-login">
+      <!-- PANEL KIRI: VISUAL ARTWORK -->
+      <section class="login-visual" aria-label="Informasi aplikasi">
+        <div class="visual-copy"></div>
+      </section>
+
+      <!-- PANEL KANAN: STEP CHECKLIST & PROGRESS BAR -->
+      <section class="login-content">
+        <div class="splash-heading-title">
+          <div class="splash-title-row">
+            <h2>Presensi Siswa</h2>
+          </div>
+        </div>
+
+        <div class="splash-steps-wrapper">
+          <div class="splash-step-item" id="stepSekolah">
+            <span class="step-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" stroke-width="2.5"></circle></svg></span>
+            <span class="step-label">Memuat profil sekolah...</span>
+          </div>
+          <div class="splash-step-item" id="stepSiswa">
+            <span class="step-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" stroke-width="2.5"></circle></svg></span>
+            <span class="step-label">Memuat database siswa aktif...</span>
+          </div>
+          <div class="splash-step-item" id="stepConfig">
+            <span class="step-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" stroke-width="2.5"></circle></svg></span>
+            <span class="step-label">Memuat konfigurasi presensi hari ini...</span>
+          </div>
+        </div>
+
+        <div class="splash-progress-container">
+          <div class="splash-progress-bar"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
   <!-- MAIN SCANNER DASHBOARD -->
   <div id="scanArea" class="dashboard-container" style="display:none">
     <div class="card scanner-card-fixed" id="scannerCard">
