@@ -588,19 +588,17 @@ input#nis:focus {
   height: 220px;
   margin: 0 auto 20px auto;
   border-radius: 50%;
-  /* Putih gading (ivory) bersih dengan gradasi lembut di tepian */
+  /* Putih gading lebih cerah (porcelain ivory) */
   background: radial-gradient(
     circle at 50% 40%,
-    #FDFBF7 0%,
-    #F7F3EB 68%,
-    #EDE6D8 100%
+    #FFFFFF 0%,
+    #FAF8F5 70%,
+    #F1ECE1 100%
   );
-  /* Bingkai luar tegas sesuai warna tema */
   border: 6px solid var(--primary);
-  /* Shadow dalam & luar dipertegas biar jam terlihat menonjol dari kartu putih */
   box-shadow:
     inset 0 5px 14px rgba(15, 23, 42, 0.22),
-    inset 0 -3px 8px rgba(255, 255, 255, 0.8),
+    inset 0 -3px 8px rgba(255, 255, 255, 0.9),
     0 14px 32px rgba(15, 23, 42, 0.24),
     0 6px 14px rgba(15, 23, 42, 0.14);
   display: flex;
